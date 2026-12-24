@@ -4,14 +4,16 @@
 
 ## Problem
 
-You are given two integer arrays `nums1` and `nums2`, sorted in  **non-decreasing order**, and two integers `m` and `n`, representing the number of elements in `nums1` and `nums2` respectively.
+You are given two integer arrays `nums1` and `nums2`, sorted in **non-decreasing order**, and two integers `m` and `n`, representing the number of elements in `nums1` and `nums2` respectively.
 
- **Merge**  `nums1` and `nums2` into a single array sorted in  **non-decreasing order**.
+ **Merge** `nums1` and `nums2` into a single array sorted in **non-decreasing order**.
 
-The final sorted array should not be returned by the function, but instead be  *stored inside the array* `nums1`. To accommodate this, `nums1` has a length of `m + n`, where the first `m` elements denote the elements that should be merged, and the last `n` elements are set to `0` and should be ignored. `nums2` has a length of `n`.
+The final sorted array should not be returned by the function, but instead be *stored inside the array* `nums1`. To accommodate this, `nums1` has a length of `m + n`, where the first `m` elements denote the elements that should be merged, and the last `n` elements are set to `0` and should be ignored. `nums2` has a length of `n`.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -47,11 +49,11 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 
  **Constraints:** 
 
-- nums1.length == m + n
-- nums2.length == n
-- 0 <= m, n <= 200
-- 1 <= m + n <= 200
-- -109 <= nums1[i], nums2[j] <= 109
+- `nums1.length == m + n`
+- `nums2.length == n`
+- `0 <= m, n <= 200`
+- `1 <= m + n <= 200`
+- `-109 <= nums1[i], nums2[j] <= 109`
 
  
 
@@ -59,40 +61,32 @@ Note that because m = 0, there are no elements in nums1. The 0 is only there to 
 
 ## Solution
 
-**Language:** C++  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 12.4 MB (beats 81.39%)  
-**Submitted:** 2026-11-08T11:38:06.381Z  
+**Memory:** 19.3 MB (beats 39.33%)  
+**Submitted:** 2026-12-24T17:54:53.957Z  
 
-```cpp
-class Solution {
-public:
-    void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
-        int p1 = m - 1;         // Pointer for last valid element in nums1
-        int p2 = n - 1;         // Pointer for last element in nums2
-        int p = m + n - 1;      // Pointer for the very last space in nums1
-        
-        // Compare elements from the back and move the larger one to position p
-        while (p1 >= 0 && p2 >= 0) {
-            if (nums1[p1] > nums2[p2]) {
-                nums1[p] = nums1[p1];
-                p1--;
-            } else {
-                nums1[p] = nums2[p2];
-                p2--;
-            }
-            p--;
-        }
-        
-        // If there are remaining elements in nums2, copy them over
-        while (p2 >= 0) {
-            nums1[p] = nums2[p2];
-            p2--;
-            p--;
-        }
-    }
-};
-
+```py
+class Solution:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
+        """
+        Do not return anything, modify nums1 in-place instead.
+        """
+        p1 = m-1;
+        p2 = n-1;
+        p = m+n-1;
+        while p1>= 0 and p2>= 0:
+            if nums1[p1]> nums2[p2]:
+                nums1[p] = nums1[p1]
+                p1-=1
+            else:
+                nums1[p] = nums2[p2]
+                p2-=1
+            p-=1
+        while p2>= 0:
+            nums1[p] =nums2[p2]
+            p2-=1
+            p-=1
 ```
 
 ---
