@@ -4,12 +4,12 @@
 
 ## Problem
 
-Given an integer array `nums` and an integer `val`, remove all occurrences of `val` in `nums`  **in-place**. The order of the elements may be changed. Then return  *the number of elements in* `nums` *which are not equal to* `val`.
+Given an integer array `nums` and an integer `val`, remove all occurrences of `val` in `nums` **in-place**. The order of the elements may be changed. Then return *the number of elements in* `nums` *which are not equal to* `val`.
 
 Consider the number of elements in `nums` which are not equal to `val` be `k`, to get accepted, you need to do the following things:
 
-- Change the array nums such that the first k elements of nums contain the elements which are not equal to val. The remaining elements of nums are not important as well as the size of nums.
-- Return k.
+- Change the array `nums` such that the first `k` elements of `nums` contain the elements which are not equal to `val`. The remaining elements of `nums` are not important as well as the size of `nums`.
+- Return `k`.
 
  **Custom Judge:** 
 
@@ -31,10 +31,12 @@ for (int i = 0; i < actualLength; i++) {
 
 ```
 
-If all assertions pass, then your solution will be  **accepted**.
+If all assertions pass, then your solution will be **accepted**.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -60,32 +62,26 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 
  **Constraints:** 
 
-- 0 <= nums.length <= 100
-- 0 <= nums[i] <= 50
-- 0 <= val <= 100
+- `0 <= nums.length <= 100`
+- `0 <= nums[i] <= 50`
+- `0 <= val <= 100`
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 1 ms (beats 2.72%)  
-**Memory:** 11.6 MB (beats 77.01%)  
-**Submitted:** 2026-11-05T12:14:22.561Z  
+**Language:** Python  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19 MB (beats 81.71%)  
+**Submitted:** 2026-12-25T17:31:12.433Z  
 
-```cpp
-class Solution {
-public:
-    int removeElement(vector<int>& nums, int val) {
-        int k = 0;
-        int n = nums.size();
-        for(int i = 0; i < n; i++){
-            if(nums[i]!= val){
-                nums[k]=nums[i];
-                k++;
-            }
-        }
+```py
+class Solution:
+    def removeElement(self, nums: list[int], val: int) -> int:
+        k = 0
+        for i in range(len(nums)):
+            if nums[i] != val:
+                nums[k] = nums[i]
+                k += 1
         return k;
-    }
-};
 ```
 
 ---
